@@ -4,10 +4,15 @@ title: "One switch, three Wi-Fi bands: a 1-bit polarisation-rotating RIS cell (s
 authors:
   - name: "Moki & Julio"
 version: "1.0.1"
-date-released: "2026-10-05"
+date-released: "2026-11-17"
 license:
   - CC-BY-4.0
   - MIT
 repository-code: "https://github.com/Hashirama1337s/moki-julio-wifi-ris-cell"
 keywords: [reconfigurable intelligent surface, RIS, reflectarray, Wi-Fi 6E, Wi-Fi 7, PIN diode, polarisation rotation, metasurface, Palace FEM, smart surface, Wi-Fi, tri-band]
 doi: "10.5281/zenodo.23165406"
+abstract: >-
+  One 15 mm "smart mirror" cell (a 1-bit reconfigurable intelligent surface cell) for Wi-Fi whose single on/off
+  setting serves 2.4 GHz and 5.15-7.125 GHz, meeting a 2 dB loss budget at every simulated angle but one (45 degrees
+  along the cell diagonal), with the strict phase target met only in part. Status: simulation only (Palace 0.18.1
+  full-wave FEM + exact network algebra). Nothing has been built or measured.
