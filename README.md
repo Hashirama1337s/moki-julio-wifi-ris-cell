@@ -8,7 +8,7 @@ Moki & Julio · 2026 · version 1.0.1
 
 **Status: simulation only (Palace 0.18.1 full-wave FEM + exact network algebra). Nothing has been built or measured.**
 Release 1.0.1. **Re-run** `python reproduce.py` (about a minute) · **Files** [MANIFEST.md](MANIFEST.md) · **Full
-details** [TECHNICAL.md](TECHNICAL.md)
+details** [TECHNICAL.md](TECHNICAL.md) · **PDF** [paper.pdf](paper.pdf)
 
 ## In plain words
 
