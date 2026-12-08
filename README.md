@@ -12,16 +12,17 @@ details** [TECHNICAL.md](TECHNICAL.md) · **PDF** [paper.pdf](paper.pdf)
 
 ## In plain words
 
-**The big question.** Wi-Fi has dead zones, behind a wall or round a corner. A reconfigurable intelligent surface (RIS)
+**The question.** Wi-Fi has dead zones, behind a wall or round a corner. A reconfigurable intelligent surface (RIS)
 is a flat panel of small cells, each able to flip the radio wave it reflects; the right pattern of flips steers Wi-Fi
 into the dead zone, with no radio or amplifier of its own. Can one cell, with one switch, do this in the 2.4, 5 and
 6 GHz Wi-Fi bands at once?
 
-**The picture.** A stadium card stunt. Each fan holds a card with a different colour on each side; flip the right cards
+**The analogy.** A stadium card stunt. Each fan holds a card with a different colour on each side; flip the right cards
 and the stand shows a picture. Each cell is such a card, and the pattern of flips decides where the reflected wave
-goes. The hard part: the two sides must still look different when the floodlights change colour, because the same card
-has to work in all three bands. **Where the picture breaks.** A radio "colour" is a frequency, a flip is a half-wave
-shift, and a small part of each reflection does not flip at all (a "leak" towards the mirror direction).
+goes. The hard part: the same card has to work under three different floodlights, because one switch setting has to
+serve all three Wi-Fi bands, and its two sides must still look different under each. Where the picture breaks: a radio
+"colour" is a frequency, a flip is a half-wave shift, and a small part of each reflection does not flip at all (a
+"leak" towards the mirror direction).
 
 **The surprise.** The problem was named in the PARISO paper (Sekharan et al. 2026): a cell's flip drifts between the
 2.4, 5 and 6 GHz bands, so a pattern that works in one band fails in another. In simulation, three ideas let one switch
@@ -29,26 +30,33 @@ state work across 2.4-2.4835 GHz and all of 5.15-7.125 GHz (within the loss budg
 flip target only in part): four tiny switches in a mirror-image layout (known, Zhang et al. 2016), a small coil in
 series with each, and a raised metal block under the centre.
 
-**What was missing.** As far as our prior-art search found (last corrected 2026-11-17), no published *reflecting* cell
+**What nobody knew.** As far as our prior-art search found (last corrected 2026-11-17), no published *reflecting* cell
 covers both bands with one shared on/off setting; a transmitting two-layer cell does (Guo et al. 2024). "Not found" is
 not proof.
 
-**Where we are.** **Simulation only: nothing built or measured.** In simulation the 15 mm cell stays within a 2 dB loss
-budget at every simulated angle except one, 45 degrees along the cell's diagonal. The flip meets the usual strict target
-only straight on, with typical parts, in the 5-7 GHz band. AI-assisted; nothing here is peer reviewed; full limits below.
-
-![Simulated worst-case loss against frequency for five wave directions, with the Wi-Fi bands shaded and a 2 dB budget line](figures/loss_by_angle.svg)
-
-*Simulation only: worst-case loss of the designed cell against frequency, for five directions of the incoming wave, over the whole parts box (diode spread, inductor tolerance, mounting capacitance), with all cells in the same state. Shaded: the Wi-Fi bands 2.4-2.4835 GHz and 5.15-7.125 GHz; the frequency axis is cut between 2.6 and 5.0 GHz. Every direction stays under the 2 dB budget in both bands except 45 degrees along the cell diagonal (up to 2.21 dB at 2.4 GHz and 2.28 dB at 5-7 GHz). Three of the 2.4 GHz runs have only two frequencies (dots).*
+**Where we are.** **Simulation only: nothing built or measured.** In simulation the 15 mm cell stays within a 2 dB
+budget for how much of the wave it may lose at every simulated angle except one, 45 degrees along the cell's diagonal.
+The flip meets the usual strict target only straight on, with typical parts, in the 5-7 GHz band. The numbers assume
+every cell in the same state; mixed neighbours were checked only on an earlier shape of the cell, and the solder pads
+were modelled as one simple number, not simulated. Nothing here is peer reviewed; full limits below.
 
 **Why it matters.** A problem named in 2026 now has a concrete design anyone can re-score, with two design rules from
 the simulations: use a coil that keeps behaving as a coil far above Wi-Fi frequencies (high self-resonance), and design
 the solder pads in.
 
-**If you want to build on this.** `python reproduce.py` re-scores the results tables in about a minute, with no field
-solver. Then, from `scripts/`, compare `python real_all.py --srf 20 --L 2.0 --cp 0` with `--srf 10`: a coil whose
+**Magic-trick line.** In simulation, one on/off setting per cell serves 2.4 GHz and all of 5.15-7.125 GHz, and the
+trick that makes it work is a tiny coil next to each switch and a raised metal block under the centre.
+
+**Ceiling line.** Simulation only, nothing built: one angle misses the loss budget, the strict flip target is met only
+in part, and live patents exist in this family, so anyone building hardware should check freedom to operate.
+If you want to build on this: `python reproduce.py` re-scores the results tables in about a minute, with no field solver.
+Then, from `scripts/`, compare `python real_all.py --srf 20 --L 2.0 --cp 0` with `--srf 10`: a coil whose
 self-resonance is low breaks the band (on the earlier v3 shape, worst-case loss straight on goes from 1.05 dB to
 2.77 dB).
+
+![Simulated worst-case loss against frequency for five wave directions, with the Wi-Fi bands shaded and a 2 dB budget line](figures/loss_by_angle.svg)
+
+*Simulation only: worst-case loss of the designed cell against frequency, for five directions of the incoming wave, over the whole parts box (diode spread, inductor tolerance, mounting capacitance), with all cells in the same state. Shaded: the Wi-Fi bands 2.4-2.4835 GHz and 5.15-7.125 GHz; the frequency axis is cut between 2.6 and 5.0 GHz. Every direction stays under the 2 dB budget in both bands except 45 degrees along the cell diagonal (up to 2.21 dB at 2.4 GHz and 2.28 dB at 5-7 GHz). Three of the 2.4 GHz runs have only two frequencies (dots).*
 
 ## At a glance
 
