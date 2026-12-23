@@ -14,6 +14,25 @@ details** [TECHNICAL.md](TECHNICAL.md) · **PDF** [paper.pdf](paper.pdf)
 
 ## In plain words
 
+**The question.** Wi-Fi has dead zones. A "smart mirror" is a flat panel of small cells that can each flip the radio wave they reflect, and the right pattern steers the signal into the dead zone. Can one cell with one switch setting work in the 2.4, 5 and 6 GHz bands at once?
+
+**The analogy.** Think of a stadium card stunt. Each fan flips a two-sided card, and the stand shows a picture. The hard part is that the same card must work under three different floodlights, because one setting has to serve all three bands.
+
+**The surprise.** Three ideas make it work in simulation: four tiny switches in a mirror-image layout, a small coil beside each one, and a raised metal block under the centre. The switch layout was already known, and the problem was named by others in 2026.
+
+**What nobody knew.** As far as our dated search found, no published reflecting cell covers 2.4 GHz and 5 to 7 GHz with one shared setting. A two-layer cell that lets the wave through does.
+
+**Where we are.** This is simulation only: nothing has been built or measured. With every cell set the same way, the 15 mm cell stays within its loss budget at every simulated angle but one; a real panel mixes settings. The strict target for the flip is met only in part. Not yet reviewed by a human expert.
+
+**Why it matters.** A problem named in 2026 now has a concrete design that anyone can re-score.
+
+**Magic-trick line.** In simulation, one on/off setting serves 2.4 GHz and all of 5.15 to 7.125 GHz, thanks to a tiny coil and a raised block.
+
+**Ceiling line.** Nothing here has been tested in hardware, and live patents exist in this area, so check them before you build.
+
+<details>
+<summary><b>The longer story: credits, exact numbers and every miss</b></summary>
+
 **The question.** Wi-Fi has dead zones, behind a wall or round a corner. A reconfigurable intelligent surface (RIS)
 is a flat panel of small cells, each able to flip the radio wave it reflects; the right pattern of flips steers Wi-Fi
 into the dead zone, with no radio or amplifier of its own. Can one cell, with one switch, do this in the 2.4, 5 and
@@ -51,6 +70,9 @@ trick that makes it work is a tiny coil next to each switch and a raised metal b
 
 **Ceiling line.** Simulation only, nothing built: one angle misses the loss budget, the strict flip target is met only
 in part, and live patents exist in this family, so anyone building hardware should check freedom to operate.
+
+</details>
+
 If you want to build on this: `python reproduce.py` re-scores the results tables in about a minute, with no field solver.
 Then, from `scripts/`, compare `python real_all.py --srf 20 --L 2.0 --cp 0` with `--srf 10`: a coil whose
 self-resonance is low breaks the band (on the earlier v3 shape, worst-case loss straight on goes from 1.05 dB to
