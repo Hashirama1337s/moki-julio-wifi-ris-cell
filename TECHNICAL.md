@@ -26,7 +26,7 @@ that covers both with one shared bit (closest work below, including a transmitti
   27-30 deg at the worst parts corners, and more with tilt. **A strict 180 +- 20 deg target is therefore met only straight on with typical
   parts in the 5-7 GHz band.** The leak changes the steered beam by at most 0.12 dB in our array-factor check (0 deg, typical parts, four frequencies); it costs power, which the loss numbers already include.
 - **What changed in this release:** the copper was reshaped (the diode moved 2 mm outward along each arm, its gap widened from 0.644 to 1.7 mm)
-  and tuned with realistic mounting capacitance included. Re-simulated at every angle, it beats the earlier shape in every case under the same model and mesh, by 0.2-0.3 dB
+  and tuned with realistic mounting capacitance included. Re-simulated at every angle, it improves on the earlier shape in every case under the same model and mesh, by 0.2-0.3 dB
   in loss and 3-8 deg in phase, and the wider gap now has physical room for the diode and the inductor in series.
 - **Three ideas make it work:** (1) a polarisation-rotating, mirror-symmetric layout; (2) a small chip inductor in series with each diode,
   which opens the third band; (3) a small raised metal block (boss) under the cell centre with a short via, which suppresses a tilt-only
