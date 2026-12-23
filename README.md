@@ -2,6 +2,8 @@
 
 **One 15 mm "smart mirror" cell for Wi-Fi whose single on/off setting serves 2.4 GHz and 5.15-7.125 GHz, meeting a 2 dB loss budget at every simulated angle but one, with the strict phase target met only in part: simulation only, nothing built or measured.**
 
+![A smart mirror for Wi-Fi: One small cell with one on/off state, serving two Wi-Fi ranges. 15 mm across, simulation only.](brand/header.svg)
+
 [![DOI 10.5281/zenodo.23165406](brand/doi.svg)](https://doi.org/10.5281/zenodo.23165406) ![Licence: text and data CC BY 4.0, code MIT](brand/licence.svg) [![Moki & Julio lab map](brand/lab.svg)](https://github.com/Hashirama1337s)
 
 Moki & Julio · 2026 · version 1.0.1
